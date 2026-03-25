@@ -1,0 +1,41 @@
+{
+  "app": {
+    "name": "TestService",
+    "version": "1.0",
+    "env": "dev"
+  },
+  "server": {
+    "host": "localhost",
+    "port": 8080,
+    "logLevel": "info"
+  },
+  "features": {
+    "enableCache": true,
+    "enableMetrics": true,
+    "experimental": []
+  },
+  "workflow": {
+    "steps": [
+      { "type": "print", "message": "App: ${app_name}, env: ${app_env}" },
+      { "type": "set", "var": "app_name", "value": "TestService" },
+      { "type": "set", "var": "app_env", "value": "dev" },
+      { "type": "set", "var": "requests", "value": 120 },
+      { "type": "set", "var": "costPerRequest", "value": 10 },
+      { "type": "multiply", "var": "totalCost", "a": "${requests}", "b": "${costPerRequest}" },
+      {
+        "type": "if",
+        "condition": { "left": "${totalCost}", "op": ">", "right": 1000 },
+        "then": [
+          { "type": "print", "message": "WARNING: High cost ${totalCost}" }
+        ],
+        "else": [
+          { "type": "print", "message": "INFO: Cost is acceptable ${totalCost}" }
+        ]
+      },
+      {
+        "type": "summary",
+        "fields": ["requests", "costPerRequest", "totalCost"]
+      }
+    ]
+  }
+}
